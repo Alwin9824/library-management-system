@@ -13,15 +13,28 @@ namespace LMSystem.Controllers
             _context = context;
         }
 
-        // GET: Books
-        public async Task<IActionResult> Index()
+        // GET: Books?search=...
+        public async Task<IActionResult> Index(string? search)
         {
             try
             {
-                var books = await _context.Books
+                // Keep the search term so the view can repopulate the input
+                ViewData["Search"] = search;
+
+                var query = _context.Books
                     .Include(b => b.BorrowRecords)
-                    .AsNoTracking()
-                    .ToListAsync();
+                    .AsNoTracking();
+
+                if (!string.IsNullOrWhiteSpace(search))
+                {
+                    var term = search.Trim().ToLower();
+                    query = query.Where(b =>
+                        b.Title!.ToLower().Contains(term) ||
+                        b.Author!.ToLower().Contains(term) ||
+                        b.ISBN!.ToLower().Contains(term));
+                }
+
+                var books = await query.ToListAsync();
                 return View(books);
             }
             catch (Exception)
