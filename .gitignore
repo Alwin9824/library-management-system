@@ -1,0 +1,30 @@
+# ── Build output ──────────────────────────────────────────
+bin/
+obj/
+
+# ── Secrets & environment ──────────────────────────────────
+appsettings.Development.json
+.env
+*.env
+
+# ── User-specific VS / Rider files ────────────────────────
+*.user
+*.suo
+.vs/
+.idea/
+*.userprefs
+
+# ── OS files ──────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Logs ──────────────────────────────────────────────────
+*.log
+logs/
+
+# ── NuGet ─────────────────────────────────────────────────
+*.nupkg
+.nuget/
+
+# ── Published output ───────────────────────────────────────
+publish/

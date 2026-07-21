@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Error";
+    var errorMessage = TempData["ErrorMessage"] as string;
+}
+
+<div class="text-center py-5">
+    <div style="font-size:5rem; color:var(--accent-yellow); opacity:0.5;">
+        <i class="bi bi-exclamation-triangle"></i>
+    </div>
+    <h1 class="display-5 mt-3" style="color:var(--accent-yellow);">Something Went Wrong</h1>
+    <p class="lead" style="color:var(--text-muted);">
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            @errorMessage
+        }
+        else
+        {
+            <text>An unexpected error occurred. Please try again.</text>
+        }
+    </p>
+    <a asp-action="Index" asp-controller="Books" class="btn btn-primary mt-2">
+        <i class="bi bi-arrow-left-circle me-1"></i>Back to Book List
+    </a>
+</div>

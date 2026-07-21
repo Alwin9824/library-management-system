@@ -1,0 +1,62 @@
+@model LMSystem.ViewModels.BorrowViewModel
+@{
+    ViewData["Title"] = "Borrow Book";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header">
+                <p class="section-title mb-1">Borrower Module</p>
+                <h4 class="mb-0"><i class="bi bi-bookmark-plus-fill me-2 text-primary"></i>Borrow Book</h4>
+            </div>
+            <div class="card-body">
+                <!-- Book info banner -->
+                <div class="alert alert-info d-flex align-items-center gap-2 mb-4">
+                    <i class="bi bi-book fs-5"></i>
+                    <div>
+                        <span class="fw-semibold">@Model.BookTitle</span>
+                        <span class="text-muted small ms-2">— fill in borrower details below</span>
+                    </div>
+                </div>
+
+                <form asp-action="Create" asp-controller="Borrow" method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                    <input type="hidden" asp-for="BookId" />
+
+                    <div class="mb-3">
+                        <label asp-for="BorrowerName" class="form-label"></label>
+                        <input asp-for="BorrowerName" class="form-control" placeholder="Enter full name" autofocus />
+                        <span asp-validation-for="BorrowerName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="BorrowerEmail" class="form-label"></label>
+                        <input asp-for="BorrowerEmail" class="form-control" type="email" placeholder="Enter email address" />
+                        <span asp-validation-for="BorrowerEmail" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Phone" class="form-label"></label>
+                        <input asp-for="Phone" class="form-control" type="tel" placeholder="Enter phone number" />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-bookmark-check me-1"></i>Confirm Borrow
+                        </button>
+                        <a asp-action="Index" asp-controller="Books" class="btn btn-secondary">
+                            <i class="bi bi-x-circle me-1"></i>Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

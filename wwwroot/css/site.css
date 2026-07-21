@@ -1,0 +1,361 @@
+/* ============================================================
+   LMSystem — Dark Theme
+   ============================================================ */
+
+:root {
+    --bg-primary:    #0f1117;
+    --bg-secondary:  #1a1d27;
+    --bg-card:       #1e2130;
+    --bg-card-hover: #252840;
+    --border-color:  #2e3250;
+    --text-primary:  #e2e8f0;
+    --text-muted:    #8892a4;
+    --accent-blue:   #4f8ef7;
+    --accent-green:  #22c55e;
+    --accent-red:    #ef4444;
+    --accent-yellow: #f59e0b;
+    --accent-cyan:   #06b6d4;
+}
+
+/* ── Base ─────────────────────────────────────────────────── */
+html, body {
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+a {
+    color: var(--accent-blue);
+    text-decoration: none;
+}
+
+a:hover {
+    color: #7aaeff;
+}
+
+/* ── Navbar ───────────────────────────────────────────────── */
+.navbar {
+    background-color: var(--bg-secondary) !important;
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 1.5rem;
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-blue) !important;
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand:hover {
+    color: #7aaeff !important;
+}
+
+.nav-link {
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    padding: 0.5rem 1rem !important;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.nav-link:hover {
+    color: var(--text-primary) !important;
+    background-color: rgba(255,255,255,0.07);
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+footer {
+    background-color: var(--bg-secondary) !important;
+    border-top: 1px solid var(--border-color) !important;
+    color: var(--text-muted) !important;
+    padding: 1rem 0;
+    margin-top: auto;
+}
+
+/* ── Cards ────────────────────────────────────────────────── */
+.card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+
+.card-header {
+    background-color: var(--bg-secondary) !important;
+    border-bottom: 1px solid var(--border-color);
+    border-radius: 11px 11px 0 0 !important;
+    padding: 1rem 1.25rem;
+}
+
+.card-footer {
+    background-color: var(--bg-secondary) !important;
+    border-top: 1px solid var(--border-color);
+    border-radius: 0 0 11px 11px !important;
+    padding: 0.75rem 1.25rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+/* ── Tables ───────────────────────────────────────────────── */
+.table {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+    margin-bottom: 0;
+}
+
+.table-dark {
+    background-color: var(--bg-secondary) !important;
+    --bs-table-bg: var(--bg-secondary);
+    --bs-table-color: var(--text-primary);
+    --bs-table-border-color: var(--border-color);
+}
+
+.table > tbody > tr {
+    background-color: var(--bg-card);
+    border-color: var(--border-color);
+    transition: background-color 0.15s;
+}
+
+.table > tbody > tr:hover {
+    background-color: var(--bg-card-hover);
+}
+
+.table td, .table th {
+    vertical-align: middle;
+    border-color: var(--border-color);
+    padding: 0.75rem 1rem;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    background-color: rgba(255,255,255,0.025);
+    color: var(--text-primary);
+}
+
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+/* ── Forms ────────────────────────────────────────────────── */
+.form-control, .form-select {
+    background-color: #12151f;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 0.6rem 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: #12151f;
+    border-color: var(--accent-blue);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.2);
+}
+
+.form-control::placeholder {
+    color: #4a5568;
+}
+
+.form-label {
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+}
+
+/* ── Buttons ──────────────────────────────────────────────── */
+.btn {
+    border-radius: 8px;
+    font-weight: 500;
+    padding: 0.45rem 1rem;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #3a7de8;
+    border-color: #3a7de8;
+}
+
+.btn-success {
+    background-color: #16a34a;
+    border-color: #16a34a;
+}
+
+.btn-success:hover {
+    background-color: #15803d;
+    border-color: #15803d;
+}
+
+.btn-danger {
+    background-color: var(--accent-red);
+    border-color: var(--accent-red);
+}
+
+.btn-danger:hover {
+    background-color: #dc2626;
+    border-color: #dc2626;
+}
+
+.btn-warning {
+    background-color: var(--accent-yellow);
+    border-color: var(--accent-yellow);
+    color: #0f1117;
+}
+
+.btn-warning:hover {
+    background-color: #d97706;
+    border-color: #d97706;
+    color: #0f1117;
+}
+
+.btn-secondary {
+    background-color: #374151;
+    border-color: #374151;
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: #4b5563;
+    border-color: #4b5563;
+    color: var(--text-primary);
+}
+
+.btn-info {
+    background-color: var(--accent-cyan);
+    border-color: var(--accent-cyan);
+    color: #0f1117;
+}
+
+.btn-info:hover {
+    background-color: #0891b2;
+    border-color: #0891b2;
+    color: #fff;
+}
+
+/* ── Badges ───────────────────────────────────────────────── */
+.badge.bg-success {
+    background-color: rgba(34, 197, 94, 0.15) !important;
+    color: var(--accent-green) !important;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    font-weight: 600;
+    padding: 0.35em 0.7em;
+    border-radius: 20px;
+}
+
+.badge.bg-danger {
+    background-color: rgba(239, 68, 68, 0.15) !important;
+    color: #f87171 !important;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    font-weight: 600;
+    padding: 0.35em 0.7em;
+    border-radius: 20px;
+}
+
+/* ── Alerts ───────────────────────────────────────────────── */
+.alert {
+    border-radius: 10px;
+    border-width: 1px;
+    font-size: 0.9rem;
+}
+
+.alert-success {
+    background-color: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.3);
+    color: #86efac;
+}
+
+.alert-danger {
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #fca5a5;
+}
+
+.alert-info {
+    background-color: rgba(6, 182, 212, 0.1);
+    border-color: rgba(6, 182, 212, 0.3);
+    color: #67e8f9;
+}
+
+.alert-warning {
+    background-color: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.3);
+    color: #fcd34d;
+}
+
+/* ── DL / Definition lists ────────────────────────────────── */
+dt {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+dd {
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+/* ── Page headings ────────────────────────────────────────── */
+h2 {
+    font-weight: 700;
+    color: var(--text-primary);
+    font-size: 1.6rem;
+}
+
+/* ── Section divider ──────────────────────────────────────── */
+.section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3e4568; }
+
+/* ── Validation ───────────────────────────────────────────── */
+.text-danger {
+    color: #f87171 !important;
+    font-size: 0.8rem;
+}
+
+.field-validation-error {
+    color: #f87171;
+    font-size: 0.8rem;
+}
+
+.input-validation-error {
+    border-color: var(--accent-red) !important;
+}
+
+/* ── Responsive table actions ─────────────────────────────── */
+.btn-sm {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.8rem;
+}

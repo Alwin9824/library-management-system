@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Book Not Available";
+    var errorMessage = TempData["ErrorMessage"] as string;
+}
+
+<div class="text-center py-5">
+    <div style="font-size:5rem; color:var(--accent-yellow); opacity:0.5;">
+        <i class="bi bi-bookmark-x"></i>
+    </div>
+    <h1 class="display-5 mt-3" style="color:var(--accent-yellow);">Book Not Available</h1>
+    <p class="lead" style="color:var(--text-muted);">
+        @if (!string.IsNullOrEmpty(errorMessage))
+        {
+            @errorMessage
+        }
+        else
+        {
+            <text>The book you are trying to borrow is currently not available.</text>
+        }
+    </p>
+    <a asp-action="Index" asp-controller="Books" class="btn btn-primary mt-2">
+        <i class="bi bi-arrow-left-circle me-1"></i>Back to Book List
+    </a>
+</div>
