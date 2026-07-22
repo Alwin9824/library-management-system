@@ -27,9 +27,9 @@ app.UseRouting();
 
 app.UseAuthorization();
 
-// Default route points to BooksController -> Index
+// Default route — starts at Login page
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Books}/{action=Index}/{id?}");
+    pattern: "{controller=Login}/{action=Index}/{id?}");
 
 app.Run();

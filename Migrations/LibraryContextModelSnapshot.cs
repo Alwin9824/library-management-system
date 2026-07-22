@@ -129,6 +129,131 @@ namespace LMSystem.Migrations
                     b.ToTable("BorrowRecords");
                 });
 
+            modelBuilder.Entity("LMSystem.Models.LibrarianModel", b =>
+                {
+                    b.Property<int>("LibrarianId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("LibrarianId"));
+
+                    b.Property<int>("Age")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.HasKey("LibrarianId");
+
+                    b.ToTable("Librarians", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            LibrarianId = 1,
+                            Age = 34,
+                            Name = "Sarah Connor",
+                            Phone = "555-0201"
+                        },
+                        new
+                        {
+                            LibrarianId = 2,
+                            Age = 28,
+                            Name = "John Doe",
+                            Phone = "555-0202"
+                        },
+                        new
+                        {
+                            LibrarianId = 3,
+                            Age = 45,
+                            Name = "Michael Scott",
+                            Phone = "555-0203"
+                        },
+                        new
+                        {
+                            LibrarianId = 4,
+                            Age = 39,
+                            Name = "Ellen Ripley",
+                            Phone = "555-0204"
+                        },
+                        new
+                        {
+                            LibrarianId = 5,
+                            Age = 40,
+                            Name = "James Bond",
+                            Phone = "555-0205"
+                        });
+                });
+
+            modelBuilder.Entity("LMSystem.Models.StudentModel", b =>
+                {
+                    b.Property<int>("StudentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("StudentId"));
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("Phone")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("StudentName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("varchar(100)");
+
+                    b.HasKey("StudentId");
+
+                    b.ToTable("Students", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            StudentId = 1,
+                            Email = "alice.j@email.com",
+                            Phone = "555-0101",
+                            StudentName = "Alice Johnson"
+                        },
+                        new
+                        {
+                            StudentId = 2,
+                            Email = "bob.smith@email.com",
+                            Phone = "555-0102",
+                            StudentName = "Bob Smith"
+                        },
+                        new
+                        {
+                            StudentId = 3,
+                            Email = "charlie.b@email.com",
+                            Phone = "555-0103",
+                            StudentName = "Charlie Brown"
+                        },
+                        new
+                        {
+                            StudentId = 4,
+                            Email = "diana.p@email.com",
+                            Phone = "555-0104",
+                            StudentName = "Diana Prince"
+                        },
+                        new
+                        {
+                            StudentId = 5,
+                            Email = "evan.w@email.com",
+                            Phone = "555-0105",
+                            StudentName = "Evan Wright"
+                        });
+                });
+
             modelBuilder.Entity("LMSystem.Models.BorrowRecord", b =>
                 {
                     b.HasOne("LMSystem.Models.Book", "Book")
