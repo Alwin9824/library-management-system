@@ -6,5 +6,6 @@ namespace LMSystem.Models
         public int TotalBooks { get; set; }
         public int TotalLibrarians { get; set; }
         public int TotalBorrowings { get; set; }
+        public int TotalPublications { get; set; }
     }
 }

@@ -18,11 +18,12 @@ namespace LMSystem.Controllers
         {
             var model = new DashboardModel
             {
-                TotalStudents   = await _context.Students.CountAsync(),
-                TotalBooks      = await _context.Books.CountAsync(),
-                TotalLibrarians = await _context.Librarians.CountAsync(),
-                TotalBorrowings = await _context.BorrowRecords
-                                        .CountAsync(b => b.ReturnDate == null)
+                TotalStudents      = await _context.Students.CountAsync(),
+                TotalBooks         = await _context.Books.CountAsync(),
+                TotalLibrarians    = await _context.Librarians.CountAsync(),
+                TotalBorrowings    = await _context.BorrowRecords
+                                           .CountAsync(b => b.ReturnDate == null),
+                TotalPublications  = await _context.Publications.CountAsync()
             };
 
             return View(model);

@@ -1,0 +1,57 @@
+@model LMSystem.Models.Publication
+@{
+    string currentType = Model.Type.ToString();
+    ViewData["Title"]  = "Delete " + currentType;
+}
+
+<div class="mb-4">
+    <p class="section-title mb-0">Publications Module</p>
+    <h2 class="mb-0 text-danger"><i class="bi bi-trash me-2"></i>Delete @currentType</h2>
+</div>
+
+<div class="container mt-2" style="max-width:550px; padding-left:0;">
+    <div class="card border-danger shadow-sm">
+        <div class="card-header" style="background-color:#fef2f2 !important;border-bottom:1px solid #fecaca;">
+            <h5 class="mb-0" style="color:#991b1b;">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>Confirm Permanent Deletion
+            </h5>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">
+                Are you sure you want to permanently remove this @currentType from the collection?
+                <strong>This action cannot be undone.</strong>
+            </p>
+
+            <dl class="row bg-light p-3 rounded">
+                <dt class="col-sm-4 text-secondary">Title:</dt>
+                <dd class="col-sm-8 fw-semibold">@Model.Title</dd>
+
+                <dt class="col-sm-4 text-secondary">Publisher:</dt>
+                <dd class="col-sm-8">@Model.Publisher</dd>
+
+                <dt class="col-sm-4 text-secondary">Issue Date:</dt>
+                <dd class="col-sm-8">@Model.PublishedDate.ToString("yyyy-MM-dd")</dd>
+
+                <dt class="col-sm-4 text-secondary">Status:</dt>
+                <dd class="col-sm-8">
+                    <span class="badge @(Model.IsAvailable ? "bg-success" : "bg-danger")">
+                        @(Model.IsAvailable ? "Available" : "Checked Out")
+                    </span>
+                </dd>
+            </dl>
+
+            <form asp-action="Delete" method="post" class="mt-3">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex gap-2 justify-content-end">
+                    <button type="submit" class="btn btn-danger px-4">
+                        <i class="bi bi-trash me-1"></i>Yes, Delete
+                    </button>
+                    <a asp-action="Index" asp-route-type="@currentType"
+                       class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left me-1"></i>Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

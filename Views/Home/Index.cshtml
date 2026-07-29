@@ -1,0 +1,119 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!-- Hero Section -->
+<div class="hero-banner mb-4">
+    <h1 class="display-5 fw-bold text-white">
+        <i class="bi bi-book me-2"></i>Welcome to Library Management
+    </h1>
+    <p class="fs-5 mb-4 text-white" style="opacity:0.85;">
+        Discover books, manage borrowings, and stay up to date with the latest
+        newspapers and magazines in our collection.
+    </p>
+    <a asp-controller="Books" asp-action="Index" class="btn btn-light me-2 fw-semibold">
+        <i class="bi bi-journals me-1"></i>Browse Books
+    </a>
+    <a asp-controller="Publications" asp-action="Index" asp-route-type="Magazine"
+       class="btn btn-outline-light fw-semibold">
+        <i class="bi bi-newspaper me-1"></i>View Magazines
+    </a>
+</div>
+
+<!-- Featured Books Section -->
+<div class="row my-5">
+    <div class="col-12 mb-3">
+        <h2 class="text-center fw-bold">
+            <i class="bi bi-star-fill me-2 text-warning"></i>Featured Books
+        </h2>
+        <hr />
+    </div>
+
+    <!-- Book Card 1 -->
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <div class="mb-3 text-center">
+                    <i class="bi bi-book-fill text-primary" style="font-size:4rem;"></i>
+                </div>
+                <h5 class="card-title fw-bold">The Hobbit</h5>
+                <p class="card-text text-muted flex-grow-1">
+                    A hobbit named Bilbo embarks on an unexpected journey with dwarves
+                    to reclaim their homeland from a dragon.
+                </p>
+                <a asp-controller="Books" asp-action="Details" asp-route-id="1"
+                   class="btn btn-primary mt-auto">
+                    <i class="bi bi-eye me-1"></i>View Details
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Card 2 -->
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <div class="mb-3 text-center">
+                    <i class="bi bi-book-fill text-success" style="font-size:4rem;"></i>
+                </div>
+                <h5 class="card-title fw-bold">War and Peace</h5>
+                <p class="card-text text-muted flex-grow-1">
+                    Leo Tolstoy explores the impact of the Napoleonic Wars on Russian
+                    aristocratic families, weaving personal dramas with historical events.
+                </p>
+                <a asp-controller="Books" asp-action="Details" asp-route-id="2"
+                   class="btn btn-primary mt-auto">
+                    <i class="bi bi-eye me-1"></i>View Details
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Book Card 3 -->
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <div class="mb-3 text-center">
+                    <i class="bi bi-book-fill text-danger" style="font-size:4rem;"></i>
+                </div>
+                <h5 class="card-title fw-bold">The Pragmatic Programmer</h5>
+                <p class="card-text text-muted flex-grow-1">
+                    A guide for software developers covering best practices, career tips,
+                    and pragmatic approaches to writing great code.
+                </p>
+                <a asp-controller="Books" asp-action="Details" asp-route-id="1"
+                   class="btn btn-primary mt-auto">
+                    <i class="bi bi-eye me-1"></i>View Details
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Announcements Section -->
+<div class="row my-5">
+    <div class="col-12 mb-3">
+        <h2 class="text-center fw-bold">
+            <i class="bi bi-megaphone-fill me-2 text-info"></i>Library Announcements
+        </h2>
+        <hr />
+    </div>
+    <div class="col-md-12">
+        <div class="alert alert-info" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            <strong>New Arrivals:</strong> Check out the latest books added to our collection!
+        </div>
+        <div class="alert alert-warning" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            <strong>Library Hours Update:</strong> The library will be closed on public holidays.
+        </div>
+        <div class="alert alert-success" role="alert">
+            <i class="bi bi-newspaper me-2"></i>
+            <strong>Publications:</strong> New newspapers and magazines are now available.
+            <a asp-controller="Publications" asp-action="Index" asp-route-type="Newspaper"
+               class="alert-link ms-1">Browse Newspapers</a> |
+            <a asp-controller="Publications" asp-action="Index" asp-route-type="Magazine"
+               class="alert-link ms-1">Browse Magazines</a>
+        </div>
+    </div>
+</div>

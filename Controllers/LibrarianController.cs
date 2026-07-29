@@ -13,21 +13,48 @@ namespace LMSystem.Controllers
             _context = context;
         }
 
-        // GET: Librarian?search=
-        public async Task<IActionResult> Index(string? search)
+        // GET: Librarian?searchTerm=...&page=1
+        public async Task<IActionResult> Index(string? searchTerm, int page = 1)
         {
-            ViewData["Search"] = search;
+            const int pageSize = 5;
+
             var query = _context.Librarians.AsNoTracking();
 
-            if (!string.IsNullOrWhiteSpace(search))
+            // 1. Apply search filter
+            if (!string.IsNullOrWhiteSpace(searchTerm))
             {
-                var term = search.Trim().ToLower();
+                var term = searchTerm.Trim().ToLower();
                 query = query.Where(l =>
-                    l.Name!.ToLower().Contains(term) ||
-                    l.Phone!.ToLower().Contains(term));
+                    (l.Name  != null && l.Name.ToLower().Contains(term)) ||
+                    (l.Phone != null && l.Phone.ToLower().Contains(term)));
             }
 
-            return View(await query.ToListAsync());
+            // 2. Count total
+            int totalItems = await query.CountAsync();
+            int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+
+            // 3. Clamp page
+            if (page < 1) page = 1;
+            if (totalPages > 0 && page > totalPages) page = totalPages;
+
+            // 4. Fetch page
+            var librarians = await query
+                .OrderBy(l => l.LibrarianId)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            // 5. Build view model
+            var viewModel = new LibrarianIndexViewModel
+            {
+                SearchTerm  = searchTerm,
+                CurrentPage = page,
+                TotalPages  = totalPages,
+                PageSize    = pageSize,
+                Librarians  = librarians
+            };
+
+            return View(viewModel);
         }
 
         // GET: Librarian/Create

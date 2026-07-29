@@ -12,6 +12,7 @@ namespace LMSystem.Models
         public DbSet<BorrowRecord> BorrowRecords { get; set; }
         public DbSet<StudentModel> Students { get; set; }
         public DbSet<LibrarianModel> Librarians { get; set; }
+        public DbSet<Publication> Publications { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

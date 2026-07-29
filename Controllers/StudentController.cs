@@ -13,22 +13,49 @@ namespace LMSystem.Controllers
             _context = context;
         }
 
-        // GET: Student?search=
-        public async Task<IActionResult> Index(string? search)
+        // GET: Student?searchTerm=...&page=1
+        public async Task<IActionResult> Index(string? searchTerm, int page = 1)
         {
-            ViewData["Search"] = search;
+            const int pageSize = 5;
+
             var query = _context.Students.AsNoTracking();
 
-            if (!string.IsNullOrWhiteSpace(search))
+            // 1. Apply search filter
+            if (!string.IsNullOrWhiteSpace(searchTerm))
             {
-                var term = search.Trim().ToLower();
+                var term = searchTerm.Trim().ToLower();
                 query = query.Where(s =>
-                    s.StudentName!.ToLower().Contains(term) ||
-                    s.Email!.ToLower().Contains(term) ||
-                    s.Phone!.ToLower().Contains(term));
+                    (s.StudentName != null && s.StudentName.ToLower().Contains(term)) ||
+                    (s.Email       != null && s.Email.ToLower().Contains(term))       ||
+                    (s.Phone       != null && s.Phone.ToLower().Contains(term)));
             }
 
-            return View(await query.ToListAsync());
+            // 2. Count total
+            int totalItems = await query.CountAsync();
+            int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+
+            // 3. Clamp page
+            if (page < 1) page = 1;
+            if (totalPages > 0 && page > totalPages) page = totalPages;
+
+            // 4. Fetch page
+            var students = await query
+                .OrderBy(s => s.StudentId)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
+
+            // 5. Build view model
+            var viewModel = new StudentIndexViewModel
+            {
+                SearchTerm  = searchTerm,
+                CurrentPage = page,
+                TotalPages  = totalPages,
+                PageSize    = pageSize,
+                Students    = students
+            };
+
+            return View(viewModel);
         }
 
         // GET: Student/Create

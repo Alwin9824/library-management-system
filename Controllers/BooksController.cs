@@ -13,29 +13,52 @@ namespace LMSystem.Controllers
             _context = context;
         }
 
-        // GET: Books?search=...
-        public async Task<IActionResult> Index(string? search)
+        // GET: Books?searchQuery=...&page=1
+        public async Task<IActionResult> Index(string? searchQuery, int page = 1)
         {
             try
             {
-                // Keep the search term so the view can repopulate the input
-                ViewData["Search"] = search;
+                const int pageSize = 5;
 
-                var query = _context.Books
+                // 1. Base query
+                var booksQuery = _context.Books
                     .Include(b => b.BorrowRecords)
                     .AsNoTracking();
 
-                if (!string.IsNullOrWhiteSpace(search))
+                // 2. Apply search filter
+                if (!string.IsNullOrWhiteSpace(searchQuery))
                 {
-                    var term = search.Trim().ToLower();
-                    query = query.Where(b =>
-                        b.Title!.ToLower().Contains(term) ||
-                        b.Author!.ToLower().Contains(term) ||
-                        b.ISBN!.ToLower().Contains(term));
+                    var term = searchQuery.Trim().ToLower();
+                    booksQuery = booksQuery.Where(b =>
+                        (b.Title  != null && b.Title.ToLower().Contains(term))  ||
+                        (b.Author != null && b.Author.ToLower().Contains(term)) ||
+                        (b.ISBN   != null && b.ISBN.ToLower().Contains(term)));
                 }
 
-                var books = await query.ToListAsync();
-                return View(books);
+                // 3. Count total for pagination
+                int totalItems = await booksQuery.CountAsync();
+                int totalPages = (int)Math.Ceiling((double)totalItems / pageSize);
+
+                // 4. Clamp page
+                if (page < 1) page = 1;
+                if (totalPages > 0 && page > totalPages) page = totalPages;
+
+                // 5. Fetch page
+                var books = await booksQuery
+                    .Skip((page - 1) * pageSize)
+                    .Take(pageSize)
+                    .ToListAsync();
+
+                // 6. Build view model
+                var viewModel = new BookListViewModel
+                {
+                    Books       = books,
+                    SearchQuery = searchQuery,
+                    CurrentPage = page,
+                    TotalPages  = totalPages
+                };
+
+                return View(viewModel);
             }
             catch (Exception)
             {
