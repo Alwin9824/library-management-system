@@ -7,6 +7,15 @@ appsettings.Development.json
 .env
 *.env
 
+# ── SQLite database files (runtime data — not source) ─────
+*.db
+*.db-shm
+*.db-wal
+
+# ── Temp / build artifacts ─────────────────────────────────
+build_output.txt
+*.tmp
+
 # ── User-specific VS / Rider files ────────────────────────
 *.user
 *.suo
@@ -28,3 +37,6 @@ logs/
 
 # ── Published output ───────────────────────────────────────
 publish/
+
+# ── PDF docs (large binary files) ─────────────────────────
+*.pdf
